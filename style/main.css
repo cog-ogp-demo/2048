@@ -1,4 +1,30 @@
 @import url(fonts/clear-sans.css);
+:root {
+  --tile-2-bg: #eee4da;
+  --tile-2-text: #776e65;
+  --tile-4-bg: #ede0c8;
+  --tile-4-text: #776e65;
+  --tile-8-bg: #f2b179;
+  --tile-8-text: #f9f6f2;
+  --tile-16-bg: #f59563;
+  --tile-16-text: #f9f6f2;
+  --tile-32-bg: #f67c5f;
+  --tile-32-text: #f9f6f2;
+  --tile-64-bg: #f65e3b;
+  --tile-64-text: #f9f6f2;
+  --tile-128-bg: #edcf72;
+  --tile-128-text: #f9f6f2;
+  --tile-256-bg: #edcc61;
+  --tile-256-text: #f9f6f2;
+  --tile-512-bg: #edc850;
+  --tile-512-text: #f9f6f2;
+  --tile-1024-bg: #edc53f;
+  --tile-1024-text: #f9f6f2;
+  --tile-2048-bg: #edc22e;
+  --tile-2048-text: #f9f6f2;
+  --tile-super-bg: #3c3a32;
+  --tile-super-text: #f9f6f2;
+}
 html, body {
   margin: 0;
   padding: 0;
@@ -329,66 +355,68 @@ hr {
     z-index: 10;
     font-size: 55px; }
   .tile.tile-2 .tile-inner {
-    background: #eee4da;
+    background: var(--tile-2-bg, #eee4da);
+    color: var(--tile-2-text, #776e65);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0), inset 0 0 0 1px rgba(255, 255, 255, 0); }
   .tile.tile-4 .tile-inner {
-    background: #ede0c8;
+    background: var(--tile-4-bg, #ede0c8);
+    color: var(--tile-4-text, #776e65);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0), inset 0 0 0 1px rgba(255, 255, 255, 0); }
   .tile.tile-8 .tile-inner {
-    color: #f9f6f2;
-    background: #f2b179; }
+    color: var(--tile-8-text, #f9f6f2);
+    background: var(--tile-8-bg, #f2b179); }
   .tile.tile-16 .tile-inner {
-    color: #f9f6f2;
-    background: #f59563; }
+    color: var(--tile-16-text, #f9f6f2);
+    background: var(--tile-16-bg, #f59563); }
   .tile.tile-32 .tile-inner {
-    color: #f9f6f2;
-    background: #f67c5f; }
+    color: var(--tile-32-text, #f9f6f2);
+    background: var(--tile-32-bg, #f67c5f); }
   .tile.tile-64 .tile-inner {
-    color: #f9f6f2;
-    background: #f65e3b; }
+    color: var(--tile-64-text, #f9f6f2);
+    background: var(--tile-64-bg, #f65e3b); }
   .tile.tile-128 .tile-inner {
-    color: #f9f6f2;
-    background: #edcf72;
+    color: var(--tile-128-text, #f9f6f2);
+    background: var(--tile-128-bg, #edcf72);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.2381), inset 0 0 0 1px rgba(255, 255, 255, 0.14286);
     font-size: 45px; }
     @media screen and (max-width: 520px) {
       .tile.tile-128 .tile-inner {
         font-size: 25px; } }
   .tile.tile-256 .tile-inner {
-    color: #f9f6f2;
-    background: #edcc61;
+    color: var(--tile-256-text, #f9f6f2);
+    background: var(--tile-256-bg, #edcc61);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.31746), inset 0 0 0 1px rgba(255, 255, 255, 0.19048);
     font-size: 45px; }
     @media screen and (max-width: 520px) {
       .tile.tile-256 .tile-inner {
         font-size: 25px; } }
   .tile.tile-512 .tile-inner {
-    color: #f9f6f2;
-    background: #edc850;
+    color: var(--tile-512-text, #f9f6f2);
+    background: var(--tile-512-bg, #edc850);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.39683), inset 0 0 0 1px rgba(255, 255, 255, 0.2381);
     font-size: 45px; }
     @media screen and (max-width: 520px) {
       .tile.tile-512 .tile-inner {
         font-size: 25px; } }
   .tile.tile-1024 .tile-inner {
-    color: #f9f6f2;
-    background: #edc53f;
+    color: var(--tile-1024-text, #f9f6f2);
+    background: var(--tile-1024-bg, #edc53f);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.47619), inset 0 0 0 1px rgba(255, 255, 255, 0.28571);
     font-size: 35px; }
     @media screen and (max-width: 520px) {
       .tile.tile-1024 .tile-inner {
         font-size: 15px; } }
   .tile.tile-2048 .tile-inner {
-    color: #f9f6f2;
-    background: #edc22e;
+    color: var(--tile-2048-text, #f9f6f2);
+    background: var(--tile-2048-bg, #edc22e);
     box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.55556), inset 0 0 0 1px rgba(255, 255, 255, 0.33333);
     font-size: 35px; }
     @media screen and (max-width: 520px) {
       .tile.tile-2048 .tile-inner {
         font-size: 15px; } }
   .tile.tile-super .tile-inner {
-    color: #f9f6f2;
-    background: #3c3a32;
+    color: var(--tile-super-text, #f9f6f2);
+    background: var(--tile-super-bg, #3c3a32);
     font-size: 30px; }
     @media screen and (max-width: 520px) {
       .tile.tile-super .tile-inner {
@@ -755,4 +783,114 @@ hr {
     line-height: 30px !important;
     margin-top: 90px !important; }
   .game-message .lower {
-    margin-top: 30px !important; } }
+    margin-top: 30px !important; }
+
+  .color-settings-panel {
+    width: 280px; }
+
+  .color-row {
+    gap: 6px; }
+
+  .color-label {
+    width: 36px;
+    font-size: 11px; }
+
+  .color-preview {
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 10px; }
+
+  .color-input-wrap span {
+    font-size: 9px; } }
+
+.color-settings-toggle {
+  display: inline-block;
+  background: #8f7a66;
+  border-radius: 3px;
+  padding: 0 20px;
+  text-decoration: none;
+  color: #f9f6f2;
+  height: 40px;
+  line-height: 42px;
+  float: right;
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 14px; }
+
+.color-settings-panel {
+  display: none;
+  background: #faf8ef;
+  border: 2px solid #bbada0;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 10px;
+  width: 500px;
+  box-sizing: border-box;
+  clear: both; }
+  .color-settings-panel.open {
+    display: block; }
+  .color-settings-panel h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: #776e65; }
+
+.color-settings-grid {
+  max-height: 320px;
+  overflow-y: auto; }
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px; }
+
+.color-label {
+  width: 42px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #776e65;
+  text-align: right; }
+
+.color-preview {
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  line-height: 36px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+  flex-shrink: 0; }
+
+.color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer; }
+  .color-input-wrap span {
+    font-size: 11px;
+    color: #776e65;
+    font-weight: bold;
+    text-decoration: none; }
+  .color-input-wrap input[type="color"] {
+    -webkit-appearance: none;
+    border: 1px solid #bbada0;
+    border-radius: 3px;
+    width: 32px;
+    height: 28px;
+    padding: 2px;
+    cursor: pointer;
+    background: none; }
+
+.color-reset-button {
+  display: inline-block;
+  background: #8f7a66;
+  border-radius: 3px;
+  padding: 0 16px;
+  text-decoration: none;
+  color: #f9f6f2;
+  height: 32px;
+  line-height: 34px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 13px; }
