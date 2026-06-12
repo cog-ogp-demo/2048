@@ -1,1 +1,7 @@
+node_modules/
+quick.db
+quick.db-wal
+quick.db-shm
+uploads/
+*.log
 .sass-cache/
