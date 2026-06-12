@@ -21,6 +21,33 @@ $game-container-background: #bbada0;
 
 $transition-speed: 100ms;
 
+:root {
+  --tile-2-bg: #eee4da;
+  --tile-2-text: #{$text-color};
+  --tile-4-bg: #ede0c8;
+  --tile-4-text: #{$text-color};
+  --tile-8-bg: #f2b179;
+  --tile-8-text: #{$bright-text-color};
+  --tile-16-bg: #f59563;
+  --tile-16-text: #{$bright-text-color};
+  --tile-32-bg: #f67c5f;
+  --tile-32-text: #{$bright-text-color};
+  --tile-64-bg: #f65e3b;
+  --tile-64-text: #{$bright-text-color};
+  --tile-128-bg: #edcf72;
+  --tile-128-text: #{$bright-text-color};
+  --tile-256-bg: #edcc61;
+  --tile-256-text: #{$bright-text-color};
+  --tile-512-bg: #edc850;
+  --tile-512-text: #{$bright-text-color};
+  --tile-1024-bg: #edc53f;
+  --tile-1024-text: #{$bright-text-color};
+  --tile-2048-bg: #edc22e;
+  --tile-2048-text: #{$bright-text-color};
+  --tile-super-bg: #3c3a32;
+  --tile-super-text: #{$bright-text-color};
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -367,11 +394,13 @@ hr {
       }
 
       @if $bright-color {
-        color: $bright-text-color;
+        color: var(--tile-#{$power}-text, $bright-text-color);
+      } @else {
+        color: var(--tile-#{$power}-text, $text-color);
       }
 
       // Set background
-      background: $mixed-background;
+      background: var(--tile-#{$power}-bg, $mixed-background);
 
       // Add glow
       $glow-opacity: max($exponent - 4, 0) / ($limit - 4);
@@ -403,8 +432,8 @@ hr {
 
   // Super tiles (above 2048)
   &.tile-super .tile-inner {
-    color: $bright-text-color;
-    background: mix(#333, $tile-gold-color, 95%);
+    color: var(--tile-super-text, $bright-text-color);
+    background: var(--tile-super-bg, mix(#333, $tile-gold-color, 95%));
 
     font-size: 30px;
 
@@ -470,6 +499,103 @@ hr {
 
 .game-explanation {
   margin-top: 50px;
+}
+
+// Color settings
+.color-settings-toggle {
+  @include button;
+  float: right;
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.color-settings-panel {
+  display: none;
+  background: #faf8ef;
+  border: 2px solid $game-container-background;
+  border-radius: $tile-border-radius * 2;
+  padding: 16px;
+  margin-top: 10px;
+  width: $field-width;
+  box-sizing: border-box;
+  clear: both;
+
+  &.open {
+    display: block;
+  }
+
+  h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: $text-color;
+  }
+}
+
+.color-settings-grid {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.color-label {
+  width: 42px;
+  font-weight: bold;
+  font-size: 13px;
+  color: $text-color;
+  text-align: right;
+}
+
+.color-preview {
+  width: 36px;
+  height: 36px;
+  border-radius: $tile-border-radius;
+  line-height: 36px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+
+  span {
+    font-size: 11px;
+    color: $text-color;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  input[type="color"] {
+    -webkit-appearance: none;
+    border: 1px solid $game-container-background;
+    border-radius: $tile-border-radius;
+    width: 32px;
+    height: 28px;
+    padding: 2px;
+    cursor: pointer;
+    background: none;
+  }
+}
+
+.color-reset-button {
+  @include button;
+  height: 32px;
+  line-height: 34px;
+  padding: 0 16px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 13px;
 }
 
 @include smaller($mobile-threshold) {
@@ -545,5 +671,29 @@ hr {
     .lower {
       margin-top: 30px !important;
     }
+  }
+
+  .color-settings-panel {
+    width: $field-width;
+  }
+
+  .color-row {
+    gap: 6px;
+  }
+
+  .color-label {
+    width: 36px;
+    font-size: 11px;
+  }
+
+  .color-preview {
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 10px;
+  }
+
+  .color-input-wrap span {
+    font-size: 9px;
   }
 }
