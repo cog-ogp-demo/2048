@@ -1,0 +1,10 @@
+{
+  "name": "quick-prototype",
+  "version": "0.1.0",
+  "description": "Quick: An internal hosting platform — upload HTML, get a URL. Inspired by Shopify's Quick.",
+  "scripts": {
+    "start": "bun run server/index.ts",
+    "dev": "bun run --watch server/index.ts"
+  },
+  "dependencies": {}
+}

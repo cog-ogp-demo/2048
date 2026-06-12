@@ -1,38 +1,110 @@
-# 2048
-A small clone of [1024](https://play.google.com/store/apps/details?id=com.veewo.a1024), based on [Saming's 2048](http://saming.fr/p/2048/) (also a clone). 2048 was indirectly inspired by [Threes](https://asherv.com/threes/).
+# Quick — Internal Hosting Platform
 
-Made just for fun. [Play it here!](http://gabrielecirulli.github.io/2048/)
+> Upload a folder of HTML. Get a URL. That's it.
 
-The official app can also be found on the [Play Store](https://play.google.com/store/apps/details?id=com.gabrielecirulli.app2048) and [App Store!](https://itunes.apple.com/us/app/2048-by-gabriele-cirulli/id868076805)
+Quick is an internal hosting platform inspired by [Shopify's Quick](https://shopify.engineering/quick). Drop in a folder of HTML and assets, get back a secure URL. No frameworks, deploy pipelines, or config files.
 
-### Contributions
+Need a database, AI, file storage, or websockets? Those are just an API call away via the client SDK.
 
-[Anna Harren](https://github.com/iirelu/) and [sigod](https://github.com/sigod) are maintainers for this repository.
+## Getting Started
 
-Other notable contributors:
+```bash
+# Start the server
+bun run server/index.ts
 
- - [TimPetricola](https://github.com/TimPetricola) added best score storage
- - [chrisprice](https://github.com/chrisprice) added custom code for swipe handling on mobile
- - [marcingajda](https://github.com/marcingajda) made swipes work on Windows Phone
- - [mgarciaisaia](https://github.com/mgarciaisaia) added support for Android 2.3
+# Open the dashboard
+open http://localhost:3000
+```
 
-Many thanks to [rayhaanj](https://github.com/rayhaanj), [Mechazawa](https://github.com/Mechazawa), [grant](https://github.com/grant), [remram44](https://github.com/remram44) and [ghoullier](https://github.com/ghoullier) for the many other good contributions.
+## Deploy from CLI
 
-### Screenshot
+```bash
+# Create a site
+./cli/quick.sh create my-site
 
-<p align="center">
-  <img src="https://cloud.githubusercontent.com/assets/1175750/8614312/280e5dc2-26f1-11e5-9f1f-5891c3ca8b26.png" alt="Screenshot"/>
-</p>
+# Deploy a folder
+./cli/quick.sh deploy my-site ./my-folder
 
-That screenshot is fake, by the way. I never reached 2048 :smile:
+# List all sites
+./cli/quick.sh list
+```
 
-## Contributing
-Changes and improvements are more than welcome! Feel free to fork and open a pull request. Please make your changes in a specific branch and request to pull into `master`! If you can, please make sure the game fully works before sending the PR, as that will help speed up the process.
+## Client SDK
 
-You can find the same information in the [contributing guide.](https://github.com/gabrielecirulli/2048/blob/master/CONTRIBUTING.md)
+Add the SDK to any Quick-hosted site:
 
-## License
-2048 is licensed under the [MIT license.](https://github.com/gabrielecirulli/2048/blob/master/LICENSE.txt)
+```html
+<script src="/sdk/quick.js"></script>
+```
 
-## Donations
-I made this in my spare time, and it's hosted on GitHub (which means I don't have any hosting costs), but if you enjoyed the game and feel like buying me coffee, you can donate at my BTC address: `1Ec6onfsQmoP9kkL3zkpB6c5sA4PVcXU2i`. Thank you very much!
+### Database (Firebase-style)
+
+```js
+const posts = quick.db.collection('posts');
+
+// CRUD
+const created = await posts.create({ title: 'Hello', status: 'draft' });
+const all = await posts.list();
+await posts.update(created.id, { status: 'published' });
+await posts.delete(created.id);
+
+// Real-time subscriptions
+const unsub = posts.subscribe({
+  onCreate: (doc) => console.log('New:', doc),
+  onUpdate: (doc) => console.log('Updated:', doc),
+  onDelete: (id) => console.log('Deleted:', id),
+});
+```
+
+### AI
+
+```js
+const res = await quick.ai.chat([
+  { role: 'user', content: 'Summarize this for me' }
+]);
+```
+
+### File Uploads
+
+```js
+const [uploaded] = await quick.files.upload(fileInput.files[0]);
+console.log(uploaded.url);
+```
+
+### Identity
+
+```js
+const user = await quick.identity.me();
+// { id, email, name, title, team, avatar }
+```
+
+### WebSockets
+
+```js
+const ws = quick.websocket((msg) => console.log(msg));
+ws.send({ type: 'hello' });
+```
+
+## Architecture
+
+```
+Browser ──→ Bun Server ──→ /sites/{name}/*   (static files from disk)
+                       ──→ /api/db/...       (SQLite document store)
+                       ──→ /api/files        (file uploads)
+                       ──→ /api/ai/chat      (AI proxy)
+                       ──→ /api/identity     (user info)
+                       ──→ /ws               (WebSocket)
+```
+
+- **Sites** are folders on disk, served as static files
+- **Database** is SQLite with a document/collection model — no schema needed
+- **Real-time** via WebSocket subscriptions on collections
+- **AI** proxied through a server-side API key so sites don't need their own
+- **Identity** provided automatically — sites know who's using them
+
+## Philosophy
+
+- Zero config. Upload files, get a URL.
+- Small, fixed set of APIs that compose well.
+- No permissions, no site owners. Everyone can see and edit everything.
+- Constraints breed creativity.

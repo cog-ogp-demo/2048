@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick — Internal Hosting Platform</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --accent: #22d3ee;
+      --accent2: #a78bfa;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ────────────────────────────────────────────────── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.85);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      font-weight: 400;
+      -webkit-text-fill-color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-left: 0.75rem;
+    }
+    .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .user-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem; border-radius: 999px;
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+    .user-pill img { width: 22px; height: 22px; border-radius: 50%; }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+    /* ── Stats bar ─────────────────────────────────────────────── */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+    }
+    .stat-card .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card .value { font-size: 2rem; font-weight: 700; margin-top: 0.25rem; }
+    .stat-card .value.accent { color: var(--accent); }
+    .stat-card .value.purple { color: var(--accent2); }
+    .stat-card .value.green { color: var(--success); }
+
+    /* ── Toolbar ───────────────────────────────────────────────── */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .toolbar h2 { font-size: 1.25rem; font-weight: 600; }
+    .search-box {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.5rem 0.75rem; flex: 1; max-width: 320px;
+    }
+    .search-box input {
+      background: none; border: none; outline: none; color: var(--text);
+      font-size: 0.9rem; width: 100%;
+    }
+    .search-box svg { color: var(--text-muted); flex-shrink: 0; }
+
+    /* ── Buttons ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 1.1rem; border-radius: 8px; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; border: none; transition: all 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { opacity: 0.85; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+
+    /* ── Sites grid ────────────────────────────────────────────── */
+    .sites-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .site-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .site-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .site-card .site-name {
+      font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .site-card .site-name .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--success);
+    }
+    .site-card .site-meta {
+      font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;
+    }
+    .site-card .site-url {
+      font-family: monospace; font-size: 0.82rem; color: var(--accent);
+      text-decoration: none; word-break: break-all;
+    }
+    .site-card .site-url:hover { text-decoration: underline; }
+    .site-card .card-actions {
+      display: flex; gap: 0.5rem; margin-top: 1rem;
+    }
+
+    /* ── Modal ──────────────────────────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem; width: 480px; max-width: 90vw;
+    }
+    .modal h3 { font-size: 1.2rem; margin-bottom: 1.25rem; }
+    .modal label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+    .modal input[type="text"], .modal textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.6rem 0.75rem; color: var(--text);
+      font-size: 0.9rem; font-family: inherit; outline: none; margin-bottom: 1rem;
+    }
+    .modal input[type="text"]:focus, .modal textarea:focus { border-color: var(--accent); }
+    .modal .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; }
+
+    /* ── Editor modal ──────────────────────────────────────────── */
+    .editor-modal .modal { width: 720px; }
+    .editor-modal textarea {
+      min-height: 350px; font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.85rem; line-height: 1.6; resize: vertical;
+      tab-size: 2;
+    }
+
+    /* ── Deploy zone ───────────────────────────────────────────── */
+    .deploy-zone {
+      border: 2px dashed var(--border); border-radius: var(--radius);
+      padding: 2rem; text-align: center; margin-bottom: 1rem;
+      transition: border-color 0.2s; cursor: pointer;
+    }
+    .deploy-zone:hover, .deploy-zone.dragover { border-color: var(--accent); }
+    .deploy-zone p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ── Empty state ───────────────────────────────────────────── */
+    .empty-state {
+      text-align: center; padding: 4rem 2rem;
+      color: var(--text-muted);
+    }
+    .empty-state svg { width: 64px; height: 64px; margin-bottom: 1rem; opacity: 0.4; }
+    .empty-state h3 { font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; }
+    .empty-state p { max-width: 400px; margin: 0 auto 1.5rem; font-size: 0.9rem; line-height: 1.5; }
+
+    /* ── API reference ─────────────────────────────────────────── */
+    .api-ref {
+      margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;
+    }
+    .api-ref h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+    .api-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .api-card h4 { color: var(--accent); margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .api-card pre {
+      background: var(--bg); border-radius: 8px; padding: 1rem;
+      font-size: 0.82rem; overflow-x: auto; line-height: 1.6;
+      color: #e5e5e5;
+    }
+    .api-card pre .kw { color: var(--accent2); }
+    .api-card pre .fn { color: var(--accent); }
+    .api-card pre .str { color: #22c55e; }
+    .api-card pre .cm { color: #52525b; }
+
+    /* ── Toast ──────────────────────────────────────────────────── */
+    .toast-container {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 300;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .toast {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.75rem 1.25rem; font-size: 0.85rem;
+      animation: slideIn 0.3s ease; min-width: 250px;
+    }
+    .toast.success { border-color: var(--success); }
+    .toast.error { border-color: var(--danger); }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* ── Tabs ───────────────────────────────────────────────────── */
+    .tabs {
+      display: flex; gap: 0; border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .tab {
+      padding: 0.65rem 1.25rem; font-size: 0.88rem; cursor: pointer;
+      color: var(--text-muted); border-bottom: 2px solid transparent;
+      transition: all 0.15s; background: none; border-top: none;
+      border-left: none; border-right: none; font-family: inherit;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Quick <span>internal hosting platform</span></div>
+  <div class="header-actions">
+    <button class="btn btn-primary" onclick="showCreateModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Site
+    </button>
+    <div class="user-pill" id="user-pill">
+      <img src="" alt="" id="user-avatar">
+      <span id="user-name">Loading...</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Stats -->
+  <div class="stats" id="stats">
+    <div class="stat-card"><div class="label">Total Sites</div><div class="value accent" id="stat-sites">—</div></div>
+    <div class="stat-card"><div class="label">Total Files</div><div class="value purple" id="stat-files">—</div></div>
+    <div class="stat-card"><div class="label">Platform</div><div class="value green" style="font-size:1.1rem">Online</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" data-tab="sites">My Sites</button>
+    <button class="tab" data-tab="docs">API Reference</button>
+    <button class="tab" data-tab="cli">CLI</button>
+  </div>
+
+  <!-- Sites Tab -->
+  <div class="tab-content active" id="tab-sites">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search sites..." id="search-input" oninput="renderSites()">
+      </div>
+    </div>
+    <div id="sites-container"></div>
+  </div>
+
+  <!-- API Reference Tab -->
+  <div class="tab-content" id="tab-docs">
+    <div class="api-ref" style="margin-top:0; border-top:none; padding-top:0;">
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">
+        Add <code style="background:var(--surface);padding:0.15em 0.4em;border-radius:4px;color:var(--accent)">&lt;script src="/sdk/quick.js"&gt;&lt;/script&gt;</code> to your site, then use the APIs below.
+      </p>
+
+      <div class="api-card">
+        <h4>Database</h4>
+        <pre><span class="cm">// Create a collection reference</span>
+<span class="kw">const</span> posts = quick.db.collection(<span class="str">'posts'</span>);
+
+<span class="cm">// CRUD operations</span>
+<span class="kw">const</span> created = <span class="kw">await</span> posts.<span class="fn">create</span>({ title: <span class="str">'Hello Quick'</span>, status: <span class="str">'draft'</span> });
+<span class="kw">const</span> all     = <span class="kw">await</span> posts.<span class="fn">list</span>();
+<span class="kw">const</span> one     = <span class="kw">await</span> posts.<span class="fn">get</span>(created.id);
+<span class="kw">await</span> posts.<span class="fn">update</span>(created.id, { status: <span class="str">'published'</span> });
+<span class="kw">await</span> posts.<span class="fn">delete</span>(created.id);
+
+<span class="cm">// Real-time subscriptions</span>
+<span class="kw">const</span> unsub = posts.<span class="fn">subscribe</span>({
+  <span class="fn">onCreate</span>: (doc) => console.log(<span class="str">'New:'</span>, doc),
+  <span class="fn">onUpdate</span>: (doc) => console.log(<span class="str">'Updated:'</span>, doc),
+  <span class="fn">onDelete</span>: (id)  => console.log(<span class="str">'Deleted:'</span>, id),
+});</pre>
+      </div>
+
+      <div class="api-card">
+        <h4>AI</h4>
+        <pre><span class="kw">const</span> res = <span class="kw">await</span> quick.ai.<span class="fn">chat</span>([
+  { role: <span class="str">'user'</span>, content: <span class="str">'Summarize my tasks'</span> }
+]);
+console.log(res.choices[0].message.content);</pre>
+      </div>
+
+      <div class="api-card">
+        <h4>File Uploads</h4>
+        <pre><span class="kw">const</span> input = document.querySelector(<span class="str">'input[type=file]'</span>);
+<span class="kw">const</span> [uploaded] = <span class="kw">await</span> quick.files.<span class="fn">upload</span>(input.files[0]);
+console.log(uploaded.url);</pre>
+      </div>
+
+      <div class="api-card">
+        <h4>Identity</h4>
+        <pre><span class="kw">const</span> user = <span class="kw">await</span> quick.identity.<span class="fn">me</span>();
+console.log(user.name, user.email, user.team);</pre>
+      </div>
+
+      <div class="api-card">
+        <h4>WebSockets</h4>
+        <pre><span class="kw">const</span> ws = quick.<span class="fn">websocket</span>((msg) => {
+  console.log(<span class="str">'Received:'</span>, msg);
+});
+ws.<span class="fn">send</span>({ type: <span class="str">'hello'</span>, data: <span class="str">'world'</span> });</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLI Tab -->
+  <div class="tab-content" id="tab-cli">
+    <div class="api-ref" style="margin-top:0; border-top:none; padding-top:0;">
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">
+        Deploy sites from your terminal using the Quick CLI.
+      </p>
+      <div class="api-card">
+        <h4>Deploy a folder</h4>
+        <pre><span class="cm"># Deploy the current directory as a site</span>
+./cli/quick.sh deploy my-site ./my-folder
+
+<span class="cm"># Or create an empty site</span>
+./cli/quick.sh create my-new-site
+
+<span class="cm"># List all sites</span>
+./cli/quick.sh list</pre>
+      </div>
+      <div class="api-card">
+        <h4>How it works</h4>
+        <pre><span class="cm"># The CLI is just a thin wrapper around the API.</span>
+<span class="cm"># Under the hood it:</span>
+<span class="cm"># 1. Reads your local files</span>
+<span class="cm"># 2. Sends them to POST /api/deploy/:name</span>
+<span class="cm"># 3. Your site is live at /sites/:name/</span>
+<span class="cm"># That's it. Like FTP, but with one command.</span></pre>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Create Site Modal -->
+<div class="modal-overlay" id="create-modal">
+  <div class="modal">
+    <h3>Create a new site</h3>
+    <label for="site-name">Site name</label>
+    <input type="text" id="site-name" placeholder="my-awesome-site" autofocus
+      oninput="this.value = this.value.toLowerCase().replace(/[^a-z0-9-]/g, '')">
+    <p style="font-size: 0.78rem; color: var(--text-muted); margin: -0.75rem 0 1rem;">
+      Your site will be available at <code style="color:var(--accent)">/sites/<span id="name-preview">...</span>/</code>
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideModal('create-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createSite()">Create Site</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deploy Modal -->
+<div class="modal-overlay editor-modal" id="deploy-modal">
+  <div class="modal">
+    <h3>Deploy to <span id="deploy-site-name"></span></h3>
+    <div class="deploy-zone" id="deploy-zone" onclick="document.getElementById('file-input').click()">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <p style="margin-top:0.75rem">Drop files here or click to browse</p>
+      <p style="font-size:0.78rem; margin-top:0.35rem">HTML, CSS, JS, images — anything static</p>
+    </div>
+    <input type="file" id="file-input" multiple hidden onchange="handleFileSelect(event)">
+    <div id="deploy-file-list" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;"></div>
+    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.75rem;">Or paste your index.html:</p>
+    <textarea id="deploy-code" placeholder="<!DOCTYPE html>&#10;<html>&#10;  <body>Hello Quick!</body>&#10;</html>"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="hideModal('deploy-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="deployFiles()">Deploy</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+  // ── State ─────────────────────────────────────────────────────────────
+  let sites = [];
+  let deployTarget = null;
+  let selectedFiles = [];
+
+  // ── Init ──────────────────────────────────────────────────────────────
+  async function init() {
+    await loadIdentity();
+    await loadSites();
+    setupTabs();
+    setupDragDrop();
+    document.getElementById('site-name').addEventListener('input', (e) => {
+      document.getElementById('name-preview').textContent = e.target.value || '...';
+    });
+  }
+
+  async function loadIdentity() {
+    try {
+      const user = await fetch('/api/identity').then(r => r.json());
+      document.getElementById('user-name').textContent = user.name;
+      document.getElementById('user-avatar').src = user.avatar;
+    } catch {}
+  }
+
+  async function loadSites() {
+    try {
+      sites = await fetch('/api/sites').then(r => r.json());
+      document.getElementById('stat-sites').textContent = sites.length;
+      document.getElementById('stat-files').textContent = sites.reduce((sum, s) => sum + s.files, 0);
+      renderSites();
+    } catch (e) {
+      toast('Failed to load sites', 'error');
+    }
+  }
+
+  function renderSites() {
+    const query = document.getElementById('search-input').value.toLowerCase();
+    const filtered = sites.filter(s => s.name.includes(query));
+    const container = document.getElementById('sites-container');
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>
+            <circle cx="7.5" cy="6" r="0.5" fill="currentColor"/><circle cx="10" cy="6" r="0.5" fill="currentColor"/>
+          </svg>
+          <h3>${query ? 'No matching sites' : 'No sites yet'}</h3>
+          <p>${query ? 'Try a different search term.' : 'Create your first site and get a URL in seconds. No config, no frameworks — just HTML.'}</p>
+          ${query ? '' : '<button class="btn btn-primary" onclick="showCreateModal()">Create your first site</button>'}
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = `<div class="sites-grid">${filtered.map(s => `
+      <div class="site-card">
+        <div class="site-name"><span class="dot"></span>${s.name}</div>
+        <div class="site-meta">${s.files} file${s.files !== 1 ? 's' : ''} &middot; updated ${timeAgo(s.updated)}</div>
+        <a class="site-url" href="${s.url}" target="_blank">${location.origin}${s.url}</a>
+        <div class="card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="openSite('${s.name}')">Open</button>
+          <button class="btn btn-secondary btn-sm" onclick="showDeployModal('${s.name}')">Deploy</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteSite('${s.name}')">Delete</button>
+        </div>
+      </div>
+    `).join('')}</div>`;
+  }
+
+  // ── Actions ───────────────────────────────────────────────────────────
+  function showCreateModal() {
+    document.getElementById('site-name').value = '';
+    document.getElementById('name-preview').textContent = '...';
+    showModal('create-modal');
+    document.getElementById('site-name').focus();
+  }
+
+  async function createSite() {
+    const name = document.getElementById('site-name').value.trim();
+    if (!name) return toast('Enter a site name', 'error');
+    try {
+      await fetch('/api/sites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      });
+      hideModal('create-modal');
+      toast(`Site "${name}" created!`, 'success');
+      await loadSites();
+    } catch (e) {
+      toast('Failed to create site', 'error');
+    }
+  }
+
+  function openSite(name) {
+    window.open(`/sites/${name}/`, '_blank');
+  }
+
+  function showDeployModal(name) {
+    deployTarget = name;
+    selectedFiles = [];
+    document.getElementById('deploy-site-name').textContent = name;
+    document.getElementById('deploy-code').value = '';
+    document.getElementById('deploy-file-list').innerHTML = '';
+    showModal('deploy-modal');
+  }
+
+  function handleFileSelect(event) {
+    selectedFiles = Array.from(event.target.files);
+    const list = document.getElementById('deploy-file-list');
+    list.innerHTML = selectedFiles.map(f => `<div>${f.name} (${formatBytes(f.size)})</div>`).join('');
+  }
+
+  async function deployFiles() {
+    if (!deployTarget) return;
+    const code = document.getElementById('deploy-code').value.trim();
+
+    try {
+      if (selectedFiles.length > 0) {
+        const formData = new FormData();
+        for (const file of selectedFiles) {
+          formData.append(file.name, file);
+        }
+        await fetch(`/api/deploy/${deployTarget}`, { method: 'POST', body: formData });
+      } else if (code) {
+        await fetch(`/api/deploy/${deployTarget}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ files: { 'index.html': code } }),
+        });
+      } else {
+        return toast('Add files or paste code to deploy', 'error');
+      }
+      hideModal('deploy-modal');
+      toast(`Deployed to "${deployTarget}"!`, 'success');
+      await loadSites();
+    } catch (e) {
+      toast('Deploy failed', 'error');
+    }
+  }
+
+  async function deleteSite(name) {
+    if (!confirm(`Delete "${name}" and all its files?`)) return;
+    try {
+      await fetch(`/api/sites/${name}`, { method: 'DELETE' });
+      toast(`Deleted "${name}"`, 'success');
+      await loadSites();
+    } catch (e) {
+      toast('Failed to delete site', 'error');
+    }
+  }
+
+  // ── Tabs ──────────────────────────────────────────────────────────────
+  function setupTabs() {
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+      });
+    });
+  }
+
+  // ── Drag & drop ───────────────────────────────────────────────────────
+  function setupDragDrop() {
+    const zone = document.getElementById('deploy-zone');
+    if (!zone) return;
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      selectedFiles = Array.from(e.dataTransfer.files);
+      const list = document.getElementById('deploy-file-list');
+      list.innerHTML = selectedFiles.map(f => `<div>${f.name} (${formatBytes(f.size)})</div>`).join('');
+    });
+  }
+
+  // ── Modal helpers ─────────────────────────────────────────────────────
+  function showModal(id) { document.getElementById(id).classList.add('active'); }
+  function hideModal(id) { document.getElementById(id).classList.remove('active'); }
+
+  // ── Toast ─────────────────────────────────────────────────────────────
+  function toast(msg, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  // ── Util ──────────────────────────────────────────────────────────────
+  function timeAgo(dateStr) {
+    const seconds = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
+    if (seconds < 60) return 'just now';
+    if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+    if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+    return `${Math.floor(seconds / 86400)}d ago`;
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(1) + ' MB';
+  }
+
+  // ── Keyboard shortcuts ────────────────────────────────────────────────
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+    }
+    if (e.key === 'Enter' && document.getElementById('create-modal').classList.contains('active')) {
+      createSite();
+    }
+  });
+
+  init();
+</script>
+</body>
+</html>
