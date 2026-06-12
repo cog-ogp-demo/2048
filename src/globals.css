@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: theme("colors.border.DEFAULT");
+  }
+
+  body {
+    @apply bg-surface-0 text-gray-200 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #ffffff20;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff40;
+  }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center gap-2 px-3 py-1.5 text-sm rounded-md cursor-pointer
+      text-gray-400 hover:text-gray-200 hover:bg-white/5 transition-colors;
+  }
+
+  .sidebar-item-active {
+    @apply text-gray-100 bg-white/10;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-2 border-b border-border
+      text-xs font-medium uppercase tracking-wider text-gray-500;
+  }
+
+  .glass-panel {
+    @apply bg-surface-1/80 backdrop-blur-sm border border-border rounded-lg;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-accent hover:bg-accent-hover text-white text-sm font-medium
+      rounded-lg transition-colors;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-1.5 text-gray-400 hover:text-gray-200 hover:bg-white/5
+      text-sm rounded-md transition-colors;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 bg-surface-0 border border-border rounded-lg text-sm
+      text-gray-200 placeholder-gray-600 focus:outline-none focus:border-accent/50
+      focus:ring-1 focus:ring-accent/20 transition-colors;
+  }
+}
