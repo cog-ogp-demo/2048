@@ -27,9 +27,9 @@ export function AddItemForm({ onAdd, onCancel }: AddItemFormProps) {
 
   return (
     <form className="add-item-form" onSubmit={handleSubmit}>
-      <h3>Add a Custom Item</h3>
+      <h3>Add custom item</h3>
       <div className="form-field">
-        <label htmlFor="item-name">Item Name *</label>
+        <label htmlFor="item-name">Name</label>
         <input
           id="item-name"
           type="text"
@@ -40,7 +40,7 @@ export function AddItemForm({ onAdd, onCancel }: AddItemFormProps) {
         />
       </div>
       <div className="form-field">
-        <label htmlFor="item-price">Price ($) *</label>
+        <label htmlFor="item-price">Price</label>
         <input
           id="item-price"
           type="number"
@@ -48,7 +48,7 @@ export function AddItemForm({ onAdd, onCancel }: AddItemFormProps) {
           min="0"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          placeholder="e.g. 12.50"
+          placeholder="0.00"
           required
         />
       </div>
@@ -59,12 +59,12 @@ export function AddItemForm({ onAdd, onCancel }: AddItemFormProps) {
           type="url"
           value={imageUrl}
           onChange={(e) => setImageUrl(e.target.value)}
-          placeholder="https://example.com/image.jpg"
+          placeholder="https://..."
         />
       </div>
       <div className="form-actions">
         <button type="submit" className="btn btn-primary">
-          Add Item
+          Add
         </button>
         <button type="button" className="btn btn-secondary" onClick={onCancel}>
           Cancel

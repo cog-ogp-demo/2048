@@ -21,12 +21,12 @@ export function OrderForm({ selectedItems, onSubmit, submitting }: OrderFormProp
 
   return (
     <form className="order-form" onSubmit={handleSubmit}>
-      <h2>Submit Your Interest</h2>
+      <h2>Your order</h2>
 
       <div className="order-summary">
-        <h3>Selected Items ({selectedItems.length})</h3>
+        <h3>Selected ({selectedItems.length})</h3>
         {selectedItems.length === 0 ? (
-          <p className="empty-hint">Select items above to get started</p>
+          <p className="empty-hint">Tap items above to add them</p>
         ) : (
           <>
             <ul className="selected-list">
@@ -38,21 +38,21 @@ export function OrderForm({ selectedItems, onSubmit, submitting }: OrderFormProp
               ))}
             </ul>
             <div className="order-total">
-              <strong>Total:</strong>
-              <strong>${total.toFixed(2)}</strong>
+              <span>Total</span>
+              <span>${total.toFixed(2)}</span>
             </div>
           </>
         )}
       </div>
 
       <div className="form-field">
-        <label htmlFor="order-name">Your Name *</label>
+        <label htmlFor="order-name">Name</label>
         <input
           id="order-name"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Enter your name"
+          placeholder="Your name"
           required
         />
       </div>
@@ -64,9 +64,7 @@ export function OrderForm({ selectedItems, onSubmit, submitting }: OrderFormProp
             checked={useOIF}
             onChange={(e) => setUseOIF(e.target.checked)}
           />
-          <span>
-            Use my OIF budget ($50/quarter) for this purchase
-          </span>
+          <span>Use my OIF budget ($50/quarter)</span>
         </label>
       </div>
 
@@ -75,7 +73,7 @@ export function OrderForm({ selectedItems, onSubmit, submitting }: OrderFormProp
         className="btn btn-submit"
         disabled={selectedItems.length === 0 || !name.trim() || submitting}
       >
-        {submitting ? "Submitting..." : "Submit Interest"}
+        {submitting ? "Submitting..." : "Submit interest"}
       </button>
     </form>
   );

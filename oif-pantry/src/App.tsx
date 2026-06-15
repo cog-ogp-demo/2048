@@ -58,7 +58,7 @@ function App() {
     if (isSheetsConfigured()) {
       const success = await appendOrder(order);
       if (!success) {
-        setError("Failed to submit order. Please try again.");
+        setError("Failed to submit. Please try again.");
         setSubmitting(false);
         return;
       }
@@ -72,11 +72,13 @@ function App() {
     return (
       <div className="app">
         <div className="success-screen">
-          <div className="success-icon">🎉</div>
-          <h1>Interest Submitted!</h1>
+          <div className="success-icon">
+            <span>&#10003;</span>
+          </div>
+          <h1>Submitted</h1>
           <p>
-            Your selections have been recorded. You'll be tagged when it's time
-            to use your OIF budget for these items.
+            Your selections have been recorded. You&rsquo;ll be notified when
+            it&rsquo;s time to use your OIF budget.
           </p>
           <button
             type="button"
@@ -86,7 +88,7 @@ function App() {
               setSelectedItems([]);
             }}
           >
-            Submit Another
+            Start over
           </button>
         </div>
       </div>
@@ -96,18 +98,15 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>🍿 OIF Pantry</h1>
+        <h1>OIF Pantry</h1>
         <p className="subtitle">
-          Pick snacks &amp; drinks for the office pantry. Your OIF budget covers it!
+          Select items for the office pantry. Your $50/quarter budget covers it.
         </p>
         {!isSheetsConfigured() && (
           <div className="config-notice">
-            <p>
-              <strong>Demo mode</strong> &mdash; No Google Sheets configured.
-              Set <code>VITE_GOOGLE_SHEETS_API_KEY</code> and{" "}
-              <code>VITE_GOOGLE_SHEETS_ID</code> environment variables to enable
-              persistence.
-            </p>
+            Running in demo mode &mdash; set{" "}
+            <code>VITE_GOOGLE_SHEETS_API_KEY</code> and{" "}
+            <code>VITE_GOOGLE_SHEETS_ID</code> to enable persistence.
           </div>
         )}
       </header>
@@ -115,13 +114,13 @@ function App() {
       <main>
         <section className="items-section">
           <div className="section-header">
-            <h2>Available Items</h2>
+            <h2>Items</h2>
             <button
               type="button"
               className="btn btn-secondary"
               onClick={() => setShowAddForm(!showAddForm)}
             >
-              {showAddForm ? "Close" : "+ Add Item"}
+              {showAddForm ? "Cancel" : "+ Add"}
             </button>
           </div>
 
@@ -155,7 +154,7 @@ function App() {
       </main>
 
       <footer className="app-footer">
-        <p>Office Improvement Fund &bull; $50/quarter per person</p>
+        <p>Office Improvement Fund</p>
       </footer>
     </div>
   );
